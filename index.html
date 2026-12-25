@@ -1,0 +1,374 @@
+<title>OFFSCRIPT</title>
+<meta name="claude:search" content="OFFSCRIPT is a black-and-white fashion editorial website for a student magazine launch. It shows vintage streetwear photography in a scrolling gallery with a full-screen viewer, plus the concept, audience, colour palette, typography and launch details. Monochrome magazine-style landing page, similar to a fashion lookbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;800&display=swap">
+<style>
+/* Layout concept: magazine spreads on off-white paper. Giant Bodoni masthead, tall photo columns,
+   a film-strip scroller for the full issue, torn black footer. Monochrome only. */
+:root{
+  --bg:#F5F5F0; --ink:#000000; --ink2:#333333; --mute:#777777; --line:#BFBFBF; --panel:#ECECE6; --on-ink:#F5F5F0;
+  --display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --body:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --script:'Allura','Snell Roundhand','Brush Script MT',cursive;
+  --gutter:clamp(16px,4vw,56px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0b;--ink:#F5F5F0;--ink2:#BFBFBF;--mute:#8a8a86;--line:#333333;--panel:#161615;--on-ink:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0c0b;--ink:#F5F5F0;--ink2:#BFBFBF;--mute:#8a8a86;--line:#333333;--panel:#161615;--on-ink:#000000;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));margin:0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1320px;margin-inline:auto}
+.label{font-weight:800;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.script{font-family:var(--script);font-weight:400}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;text-wrap:balance;line-height:.95}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{font-family:var(--display);font-weight:900;font-size:1.25rem;letter-spacing:.02em;text-decoration:none}
+.top nav{display:flex;gap:clamp(12px,2.2vw,28px);flex-wrap:wrap;justify-content:flex-end}
+.top nav a{text-decoration:none;font-weight:600;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);padding-block:4px;border-bottom:1px solid transparent}
+.top nav a:hover{color:var(--ink);border-color:var(--ink)}
+.theme{font:inherit;font-weight:800;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:6px 12px;cursor:pointer}
+.theme:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(20px,4vw,48px) clamp(40px,6vw,88px)}
+.mast{font-size:clamp(3rem,16.6vw,15.5rem);letter-spacing:-.01em;line-height:.82;margin:0 0 clamp(14px,2vw,28px);white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.7fr);gap:clamp(14px,2.4vw,36px);align-items:start}
+.hero-copy{display:flex;flex-direction:column;gap:22px;padding-top:6px}
+.hero-copy .kicker{color:var(--mute)}
+.hero-copy .tag{font-size:clamp(3rem,6.4vw,6rem);line-height:.9;color:var(--ink);transform:rotate(-4deg);transform-origin:left bottom;margin-block:8px 0}
+.hero-copy p{margin:0;max-width:34ch;color:var(--ink2)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--on-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .2s ease}
+.ph{position:relative;background:var(--panel);overflow:hidden;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero-main{aspect-ratio:3/4.2}
+.hero-main img{object-position:50% 20%}
+.hero-side{display:flex;flex-direction:column;gap:clamp(14px,2.4vw,36px);padding-top:clamp(0px,6vw,90px)}
+.hero-side .ph{aspect-ratio:3/4}
+.cap{font-weight:500;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero-copy{grid-column:1/-1}
+  .hero-side{padding-top:0}
+}
+@media(max-width:520px){.hero-grid{grid-template-columns:1fr}.hero-side{flex-direction:row}.hero-side>*{flex:1;min-width:0}}
+
+/* ticker rule */
+.rule{border-block:2px solid var(--ink);padding-block:10px;overflow:hidden;white-space:nowrap;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.rule span{display:inline-block;padding-right:2.5rem;font-weight:800;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rule div{display:inline-block;white-space:nowrap;animation:slide 40s linear infinite}
+
+/* sections */
+section{padding-block:clamp(56px,9vw,120px)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(24px,4vw,48px);border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
+.sec-head .label{color:var(--mute)}
+.sec-head h2{font-size:clamp(2.2rem,5.4vw,4.6rem)}
+.concept{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+.concept .big{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.3;margin:0 0 28px;text-wrap:pretty}
+.concept .big em{font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--line);color:#000;font-weight:800;font-size:.68rem;letter-spacing:.16em;padding:8px 12px;text-transform:uppercase}
+:root[data-theme="dark"] .chip{background:#333;color:#F5F5F0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{background:#333;color:#F5F5F0}}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.moods div{padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.concept .ph{aspect-ratio:4/5}
+.concept .ph img{object-position:50% 30%}
+@media(max-width:800px){.concept{grid-template-columns:1fr}}
+
+/* same outfits */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+.look h3{font-size:clamp(1.5rem,3vw,2.4rem);margin-bottom:6px}
+.look .sub{color:var(--mute);margin:0 0 18px;font-size:.85rem}
+.trip{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:10px}
+.trip .a{grid-row:1/3;aspect-ratio:auto;min-height:0}
+.trip .a img{position:absolute;inset:0}
+.trip .b,.trip .c{aspect-ratio:1/1.12}
+@media(max-width:700px){.pairs{grid-template-columns:1fr}}
+.script-line{font-size:clamp(2.6rem,7vw,6rem);text-align:center;margin:clamp(40px,7vw,90px) 0 0;line-height:1}
+.script-line small{display:block;font-family:var(--body);font-weight:800;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+
+/* film strip */
+.strip-wrap{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));background:#000;color:#F5F5F0;padding-block:clamp(48px,7vw,96px) clamp(40px,6vw,72px)}
+.strip-head{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin-inline:auto;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.strip-head h2{font-size:clamp(2.2rem,5.4vw,4.6rem);color:#F5F5F0}
+.strip-head .label{color:#777}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid #F5F5F0;background:none;color:#F5F5F0;font-size:1.2rem;cursor:pointer}
+.arrows button:hover{background:#F5F5F0;color:#000}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(16px,env(safe-area-inset-left,0px));position:relative;scrollbar-width:thin;scrollbar-color:#777 #000;background:
+  repeating-linear-gradient(90deg,#F5F5F0 0 14px,transparent 14px 34px) 0 10px/100% 14px no-repeat,
+  repeating-linear-gradient(90deg,#F5F5F0 0 14px,transparent 14px 34px) 0 calc(100% - 24px)/100% 14px no-repeat}
+.frame{flex:0 0 clamp(220px,28vw,360px);min-width:0;scroll-snap-align:center;background:none;border:0;padding:0;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.frame .ph{aspect-ratio:2/3;background:#1a1a1a}
+.frame .ph::after{mix-blend-mode:screen;opacity:.10}
+.frame img{transition:transform .5s ease,filter .3s}
+.frame:hover img{transform:scale(1.03)}
+.frame .cap{color:#BFBFBF;display:flex;justify-content:space-between}
+
+/* split rows */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,28px)}
+.duo .ph{aspect-ratio:3/4}
+.duo-title{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.duo-title h2{font-size:clamp(2.4rem,6vw,5.4rem)}
+.duo-title p{margin:0;color:var(--ink2);max-width:36ch}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.aud div{padding:22px 22px 26px 0;border-bottom:1px solid var(--line)}
+.aud h3{font-family:var(--body);font-weight:800;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px;color:var(--mute);line-height:1.2}
+.aud p{margin:0;color:var(--ink2);font-size:.95rem}
+@media(max-width:800px){.aud{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.aud{grid-template-columns:1fr}}
+
+/* palette + type */
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.sw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.sw i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}
+.sw b{font-weight:800;font-size:.7rem;letter-spacing:.18em}
+.sw span{font-size:.78rem;color:var(--mute);letter-spacing:.08em}
+@media(max-width:560px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line);padding-top:32px}
+.types .sample{font-size:clamp(2.2rem,4.6vw,4rem);line-height:1;margin:14px 0 10px;overflow-wrap:anywhere}
+.types .s1{font-family:var(--display);font-weight:900}
+.types .s2{font-family:var(--body);font-weight:800;font-size:clamp(1.3rem,2.6vw,2.2rem);letter-spacing:.06em}
+.types .s3{font-family:var(--script)}
+.types p{margin:0;color:var(--mute);font-size:.85rem}
+@media(max-width:800px){.types{grid-template-columns:1fr}}
+
+/* launch */
+.launch{background:var(--ink);color:var(--on-ink);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));position:relative}
+.launch .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.launch h2{font-size:clamp(2.6rem,7vw,6.4rem);color:var(--on-ink)}
+.launch .script{font-size:clamp(2.4rem,5vw,4.4rem);display:block;margin:18px 0 28px;line-height:1}
+.facts{display:grid;gap:14px}
+.facts div{border-top:1px solid color-mix(in srgb,var(--on-ink) 40%,transparent);padding-top:10px}
+.facts .label{display:block;opacity:.6;margin-bottom:2px}
+.facts strong{font-weight:600;font-size:1.05rem}
+.ph-note{opacity:.75}
+.qr svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.qr{background:var(--on-ink);color:var(--ink);display:grid;place-items:center;text-align:center;padding:14px;border:2px solid var(--ink)}
+.qr b{font-weight:800;font-size:.8rem;letter-spacing:.2em;display:block;margin-bottom:6px}
+.qr span{font-size:.75rem;color:var(--ink2)}
+.launch .torn{position:absolute;left:0;right:0;top:-22px;height:24px;background:var(--ink);clip-path:polygon(0 100%,0 40%,3% 10%,6% 55%,9% 20%,13% 60%,17% 5%,21% 50%,25% 25%,29% 65%,33% 15%,37% 55%,42% 8%,46% 60%,50% 20%,54% 50%,58% 5%,63% 55%,67% 25%,71% 60%,75% 12%,79% 50%,84% 20%,88% 58%,92% 10%,96% 45%,100% 15%,100% 100%)}
+@media(max-width:800px){.launch .wrap{grid-template-columns:1fr}.qr{max-width:260px}}
+
+footer{background:var(--ink);color:var(--on-ink);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-block:28px 40px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));border-top:1px solid color-mix(in srgb,var(--on-ink) 25%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
+footer .label{letter-spacing:.2em;font-size:.7rem}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:grid;grid-template-rows:auto 1fr auto;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));color:#F5F5F0}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 4px}
+.lb img{max-height:100%;max-width:100%;margin:auto;object-fit:contain;min-height:0}
+.lb-stage{min-height:0;display:grid;place-items:center}
+.lb button{border:1px solid #F5F5F0;background:none;color:#F5F5F0;font:inherit;font-weight:800;font-size:.7rem;letter-spacing:.18em;padding:10px 14px;cursor:pointer;text-transform:uppercase}
+.lb button:hover{background:#F5F5F0;color:#000}
+.lb-nav{display:flex;justify-content:center;gap:10px;padding:10px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rule div{animation:none}.btn,.frame img{transition:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">OFFSCRIPT</a>
+    <nav aria-label="Sections">
+      <a href="#concept">Concept</a><a href="#issue">The Issue</a><a href="#audience">Audience</a><a href="#look">The Look</a><a href="#launch">Launch</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1 class="mast">OFFSCRIPT</h1>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="label kicker">Fashion editorial / Vintage streetwear</span>
+      <div class="script tag">Wear Your<br>Own Rules.</div>
+      <p>A black-and-white fashion editorial about individuality, freedom and self-expression, shot on the street and read like a magazine.</p>
+      <div class="btns"><a class="btn solid" href="#issue">Browse the issue</a><a class="btn" href="#launch">Launch details</a></div>
+    </div>
+    <figure class="ph hero-main"><img src="img/wall.jpg" alt="Man in a black leather jacket and white tee leaning on a plain wall, looking away" fetchpriority="high"></figure>
+    <div class="hero-side">
+      <figure class="ph"><img src="img/portrait.jpg" alt="Close portrait of a man in a leather jacket, soft focus foreground"><figcaption class="cap" style="position:absolute;left:0;bottom:0;right:0;padding:8px 10px;margin:0;color:#F5F5F0;background:linear-gradient(transparent,rgba(0,0,0,.7))">Quiet power</figcaption></figure>
+      <figure class="ph"><img src="img/glasses.jpg" alt="Man in round glasses seen through blurred leaves"><figcaption class="cap" style="position:absolute;left:0;bottom:0;right:0;padding:8px 10px;margin:0;color:#F5F5F0;background:linear-gradient(transparent,rgba(0,0,0,.7))">Looking out</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="rule" aria-hidden="true"><div><span>Same outfits. Different stories. &nbsp;/&nbsp; Wear your own rules. &nbsp;/&nbsp; Vintage &nbsp;/&nbsp; Streetwear &nbsp;/&nbsp; Monochrome &nbsp;/&nbsp; Youthful &nbsp;/&nbsp; Self-expression &nbsp;/&nbsp;</span><span>Same outfits. Different stories. &nbsp;/&nbsp; Wear your own rules. &nbsp;/&nbsp; Vintage &nbsp;/&nbsp; Streetwear &nbsp;/&nbsp; Monochrome &nbsp;/&nbsp; Youthful &nbsp;/&nbsp; Self-expression &nbsp;/&nbsp;</span></div></div>
+
+<section id="concept"><div class="wrap">
+  <div class="sec-head"><span class="label">01 / Concept</span><h2>Campaign idea</h2></div>
+  <div class="concept">
+    <div>
+      <p class="big">OFFSCRIPT is a fashion editorial that celebrates individuality, freedom and self-expression through vintage streetwear. Inspired by everyday student life and urban culture, this concept transforms ordinary outfits into meaningful expressions of personal identity. It is about breaking expectations, embracing individuality and <em>wearing your own rules.</em></p>
+      <div class="chips" style="margin-bottom:32px"><span class="chip">Vintage</span><span class="chip">Streetwear</span><span class="chip">Monochrome</span><span class="chip">Youthful</span><span class="chip">Self-expression</span></div>
+      <div class="moods"><div>Youthful</div><div>Rebellious</div><div>Nostalgic</div><div>Raw</div><div>Confident</div><div>Authentic</div><div>Independent</div></div>
+    </div>
+    <figure class="ph"><img src="img/arch.jpg" alt="Man in a leather jacket leaning against a white wall beside an arched shutter" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section id="stories" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="label">02 / Two looks</span><h2>Same outfits. Different stories.</h2></div>
+  <div class="pairs">
+    <div class="look">
+      <h3>The graphic polo</h3>
+      <p class="sub">Racing-patch embroidery, relaxed trousers, sunglasses on the collar.</p>
+      <div class="trip">
+        <figure class="ph a"><img src="img/door.jpg" alt="Man in a black graphic polo standing in front of tall wooden doors" loading="lazy"></figure>
+        <figure class="ph b"><img src="img/railing.jpg" alt="Man in the polo leaning on a railing and looking up" loading="lazy"></figure>
+        <figure class="ph c"><img src="img/seated.jpg" alt="Man in the polo seated on a stone bench with plants behind" loading="lazy" style="object-position:50% 35%"></figure>
+      </div>
+    </div>
+    <div class="look">
+      <h3>The leather jacket</h3>
+      <p class="sub">Black leather, white tee, slim dark trousers, white sneakers.</p>
+      <div class="trip">
+        <figure class="ph a"><img src="img/spread.jpg" alt="Man from behind with a leather jacket spread open like wings" loading="lazy"></figure>
+        <figure class="ph b"><img src="img/walk2.jpg" alt="Man walking away with a jacket over his shoulder" loading="lazy"></figure>
+        <figure class="ph c"><img src="img/walk1.jpg" alt="Man walking along a riverside path with a jacket slung over one shoulder" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+  <p class="script script-line">Different looks. Same frame.<small>Fashion allows individuals to express personality without following convention</small></p>
+</div></section>
+
+<div class="strip-wrap" id="issue">
+  <div class="strip-head">
+    <div><span class="label">03 / The issue</span><h2>Contact sheet</h2></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Scroll left">&larr;</button><button type="button" id="next" aria-label="Scroll right">&rarr;</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photo strip, scroll sideways">
+    <button class="frame" type="button" data-i="0"><figure class="ph"><img src="img/door.jpg" alt="Polo, wooden doors" loading="lazy"></figure><div class="cap"><span>Frame 01</span><span>Front on</span></div></button>
+    <button class="frame" type="button" data-i="1"><figure class="ph"><img src="img/arch.jpg" alt="Leather jacket, arched shutter" loading="lazy"></figure><div class="cap"><span>Frame 02</span><span>Arch</span></div></button>
+    <button class="frame" type="button" data-i="2"><figure class="ph"><img src="img/seated.jpg" alt="Seated on a stone bench" loading="lazy"></figure><div class="cap"><span>Frame 03</span><span>Seated</span></div></button>
+    <button class="frame" type="button" data-i="3"><figure class="ph"><img src="img/walk1.jpg" alt="Walking away along the path" loading="lazy"></figure><div class="cap"><span>Frame 04</span><span>In motion</span></div></button>
+    <button class="frame" type="button" data-i="4"><figure class="ph"><img src="img/walk2.jpg" alt="Jacket over the shoulder, walking" loading="lazy"></figure><div class="cap"><span>Frame 05</span><span>Footwear</span></div></button>
+    <button class="frame" type="button" data-i="5"><figure class="ph"><img src="img/spread.jpg" alt="Arms out, jacket spread" loading="lazy"></figure><div class="cap"><span>Frame 06</span><span>Freedom</span></div></button>
+    <button class="frame" type="button" data-i="6"><figure class="ph"><img src="img/wall.jpg" alt="Full-length against the wall" loading="lazy"></figure><div class="cap"><span>Frame 07</span><span>Full-length</span></div></button>
+    <button class="frame" type="button" data-i="7"><figure class="ph"><img src="img/railing.jpg" alt="Leaning on a railing" loading="lazy"></figure><div class="cap"><span>Frame 08</span><span>Medium shot</span></div></button>
+    <button class="frame" type="button" data-i="8"><figure class="ph"><img src="img/glasses.jpg" alt="Round glasses through foliage" loading="lazy"></figure><div class="cap"><span>Frame 09</span><span>Looking out</span></div></button>
+    <button class="frame" type="button" data-i="9"><figure class="ph"><img src="img/portrait.jpg" alt="Close portrait, shallow depth" loading="lazy"></figure><div class="cap"><span>Frame 10</span><span>Close-up</span></div></button>
+    <button class="frame" type="button" data-i="10"><figure class="ph"><img src="img/temple.jpg" alt="Two looks in front of carved temple panels" loading="lazy"></figure><div class="cap"><span>Frame 11</span><span>Environmental</span></div></button>
+    <button class="frame" type="button" data-i="11"><figure class="ph"><img src="img/street.jpg" alt="Two looks on the street from a low angle" loading="lazy"></figure><div class="cap"><span>Frame 12</span><span>Creative</span></div></button>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="duo-title"><h2>Two looks.<br>One attitude.</h2><p>Carved temple panels and a low street angle: the same pair of outfits in two very different rooms.</p></div>
+  <div class="duo">
+    <figure class="ph"><img src="img/temple.jpg" alt="Two men in front of carved tiger and dragon panels" loading="lazy" style="object-position:50% 60%"></figure>
+    <figure class="ph"><img src="img/street.jpg" alt="Two men standing on steps, shot from below" loading="lazy" style="object-position:50% 30%"></figure>
+  </div>
+</div></section>
+
+<section id="audience" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="label">04 / Target audience</span><h2>Who it is for</h2></div>
+  <div class="aud">
+    <div><h3>Age group</h3><p>16–25 years old.</p></div>
+    <div><h3>Gender</h3><p>All genders; inclusive of individuals who embrace personal style and self-expression.</p></div>
+    <div><h3>Lifestyle</h3><p>Students and young adults with active, casual and creative lifestyles, influenced by urban culture and everyday street fashion.</p></div>
+    <div><h3>Interests</h3><p>Fashion, music, photography, art, street culture, social media and individual self-expression.</p></div>
+    <div><h3>Fashion preferences</h3><p>Vintage streetwear, oversized clothing, graphic T-shirts, leather jackets, relaxed trousers, sneakers and casual accessories.</p></div>
+    <div><h3>Profile</h3><p>Creative, confident, independent and open-minded individuals who value originality, comfort and personal identity over following fashion trends.</p></div>
+  </div>
+</div></section>
+
+<section id="look" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="label">05 / The look</span><h2>Palette &amp; type</h2></div>
+  <div class="swatches">
+    <div class="sw"><i style="background:#000000"></i><b>BLACK</b><span>#000000</span></div>
+    <div class="sw"><i style="background:#333333"></i><b>CHARCOAL</b><span>#333333</span></div>
+    <div class="sw"><i style="background:#777777"></i><b>GREY</b><span>#777777</span></div>
+    <div class="sw"><i style="background:#BFBFBF"></i><b>LIGHT GREY</b><span>#BFBFBF</span></div>
+    <div class="sw"><i style="background:#F5F5F0"></i><b>OFF-WHITE</b><span>#F5F5F0</span></div>
+  </div>
+  <div class="types">
+    <div><span class="label" style="color:var(--mute)">Primary</span><div class="sample s1">OFFSCRIPT</div><p>Bodoni Moda Black. Main logo and editorial headline.</p></div>
+    <div><span class="label" style="color:var(--mute)">Secondary</span><div class="sample s2">FASHION EDITORIAL</div><p>Montserrat. Body text and information.</p></div>
+    <div><span class="label" style="color:var(--mute)">Display</span><div class="sample s3">Wear Your Own Rules.</div><p>Script. Taglines and handwritten accents.</p></div>
+  </div>
+</div></section>
+
+<section class="launch" id="launch"><i class="torn" aria-hidden="true"></i>
+  <div class="wrap">
+    <div>
+      <span class="label" style="opacity:.6">06 / Launch</span>
+      <h2 style="margin-top:12px">The magazine<br>launch.</h2>
+      <span class="script">Wear Your Own Rules.</span>
+      <div class="facts">
+      </div>
+    </div>
+    <div class="qr"><div><svg viewBox="-2 -2 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code linking to the OFFSCRIPT website"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1z" fill="#000"/></svg><span>Scan to open the website</span></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">STUDENT NAME: AMIR ZAKWAN BIN RAZALI</span>
+    <span class="label">MATRIC NO: B032410496</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-bar"><span class="label" id="lbcount"></span><button type="button" id="lbclose">Close</button></div>
+  <div class="lb-stage"><img id="lbimg" alt=""></div>
+  <div class="lb-nav"><button type="button" id="lbprev">Prev</button><button type="button" id="lbnext">Next</button></div>
+</div>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement, tb=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){tb.textContent=isDark()?'Light':'Dark'}
+  tb.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');sync()});
+  sync();
+
+  // strip arrows
+  var strip=document.getElementById('strip');
+  function step(d){var f=strip.querySelector('.frame');strip.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})}
+  document.getElementById('prev').onclick=function(){step(-1)};
+  document.getElementById('next').onclick=function(){step(1)};
+
+  // lightbox
+  var frames=[].slice.call(strip.querySelectorAll('.frame'));
+  var lb=document.getElementById('lb'),img=document.getElementById('lbimg'),count=document.getElementById('lbcount'),cur=0,opener=null;
+  function show(i){cur=(i+frames.length)%frames.length;var im=frames[cur].querySelector('img');img.src=im.src;img.alt=im.alt;count.textContent=(cur+1)+' / '+frames.length}
+  function open(i){opener=document.activeElement;lb.hidden=false;show(i);document.getElementById('lbclose').focus()}
+  function close(){lb.hidden=true;if(opener)opener.focus()}
+  frames.forEach(function(f,i){f.addEventListener('click',function(){open(i)})});
+  document.getElementById('lbclose').onclick=close;
+  document.getElementById('lbprev').onclick=function(){show(cur-1)};
+  document.getElementById('lbnext').onclick=function(){show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))close()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='ArrowRight')show(cur+1);
+  });
+})();
+</script>
